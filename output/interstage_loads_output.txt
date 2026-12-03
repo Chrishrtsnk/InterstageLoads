@@ -1,7 +1,7 @@
 USER_HOME_DIR=/root
 Thrust T = 80.81 MN
 
-[3.2 | A.2.2] q_maxq = 35.71 kPa, D = 0.284 MN, D/T = 0.35 %
+[3.2 | S2.2] q_maxq = 35.71 kPa, D = 0.284 MN, D/T = 0.35 %
   liftoff     n_x = 1.445  N =  25.52 MN  n_N = 0.913 MN/m
   maxq        n_x = 1.909  N =  33.99 MN  n_N = 1.216 MN/m
   maxq_noDup  n_x = 1.909  N =  33.71 MN  n_N = 1.206 MN/m
@@ -10,7 +10,7 @@ Thrust T = 80.81 MN
   hot-stage  N =  15.83 MN  n_N = 0.566 MN/m (27 % of pre-MECO)
   mu_10 = 1.4571e-05 Pa s, Re = 1.461e+09, Re_crit = 1.858e+08, Re/Re_crit = 7.9
 
-[3.2 | A.2.3] alpha = 0.1202 rad (6.89 deg), C_Na(Allen-Perkins) = 2.708 /rad
+[3.2 | S2.3] alpha = 0.1202 rad (6.89 deg), C_Na(Allen-Perkins) = 2.708 /rad
   potential share = 0.730, h_pot = 46.65 m, h_cp = 41.08 m (L_n 10 m: 41.79 m, L_n 14 m: 40.37 m)
   F_boost = 0.276 MN, total lateral force = 1.300 MN
   F_aero = 0.819 MN, a_lat = 0.3024 m/s2 (0.0308 g), F_in = 0.544 MN
@@ -20,7 +20,7 @@ Thrust T = 80.81 MN
   max-q:    q_max = 0.0393 MN/m, n_M = 0.6444 MN/m
   pre-MECO: q_max = 0.0726 MN/m, n_M = 0.4080 MN/m
 
-[3.3 | A.2.4] M_maxq = 1.389, T_r(air, max-q) = 299.8 K
+[3.3 | S2.4] M_maxq = 1.389, T_r(air, max-q) = 299.8 K
   ambiance check: rho(10 km) = 0.41351 (USSA 0.41351, geometric), rho(55 km) = 5.68e-04 (USSA 5.7e-4), p(55 km) = 42.5 Pa (USSA 42.5)
   ascent heating (turbulent, x = 0.314 m):
     t =    58 s  M = 1.39  T_r =  300.1 K  h =  270.6 W/m2K  Re_x = 2.49e+06  q(300 K) =  0.04 kW/m2
@@ -40,7 +40,7 @@ Thrust T = 80.81 MN
     tube wall   12 mm: T_w(separation) =  330.2 K, q_max = 19.3 kW/m2 at T+96 s, Q = 930 kJ/m2, through-wall dT at separation = 3.22 K
     ring 100 mm: surface 323.0 K, at 10 mm depth 314.6 K, mean 303.6 K
 
-[3.3 | A.2.5] CEA (RocketCEA) exit states
+[3.3 | S2.5] CEA (RocketCEA) exit states
   Raptor Tc=3782.7 Te=2021.9 K pe=1.1024 bar Me=3.7928 gam=1.1825 MW=24.586 Ve=3410.6 m/s
   RVac   Tc=3782.7 Te=1706.1 K pe=0.3778 bar Me=4.3409 gam=1.1944 MW=24.597 Ve=3602.7 m/s
   eps945 Tc=3782.7 Te=1009.1 K pe=0.0172 bar Me=6.1699 gam=1.2139 MW=24.598 Ve=3970.2 m/s
@@ -64,7 +64,7 @@ Thrust T = 80.81 MN
   pre-MECO V = 1.015 / 1.269 / 1.422 MN
   pre-MECO M = 25.385 / 31.731 / 35.539 MN m
 
-[A.2.6] validation
+[S2.6] validation
   V_e from enthalpy = 3603.2 m/s vs CEA exit velocity 3603.2 m/s (CEARUN, eps = 80)
   direct CEA expansion to p1: eps = 221.2, T = 1380.0 K, M = 5.049 (chain: 1362.0 K, 5.096)
   Cantera 3.2.0 (GRI-Mech 3.0) T0 = 3158.7 K vs CEA 3156.2 K (+0.08 %)
