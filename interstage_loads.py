@@ -1,7 +1,7 @@
 """
 interstage_loads.py  --  Load and boundary-condition derivation for the
-hot-staging lattice-truss interstage (Section 3 and Appendix A.2 of the paper;
-the script itself is described in Appendix B).
+hot-staging lattice-truss interstage (Section 3 of the paper and Section S2 of its
+Online Resource 1; the script itself is described in Section S5 of Online Resource 1).
 
 Requirements (versions used): Python 3.13, numpy 2.5.3, scipy 1.18.1,
 ambiance 1.3.1 (standard atmosphere),
@@ -35,11 +35,11 @@ R = 4.5               # interstage outer radius (m), Section 2
 S = np.pi * R**2      # reference area (m^2)
 R_m = 4.45            # radius of the ring wall midline, on which the members are centred (m)
 
-# Output labels give the section of the paper first and the appendix with the
-# derivation second, e.g. [3.2 | A.2.2].
+# Output labels give the section of the paper first and the section of Online
+# Resource 1 with the derivation second, e.g. [3.2 | S2.2].
 
 # --------------------------------------------------------------------------
-# Vehicle data (Section 2, Table 2.1)
+# Vehicle data (Section 2, Table 1)
 # --------------------------------------------------------------------------
 m_up = 1800e3                       # upper stage wet + payload (kg)
 m_tot = {"liftoff": 5700e3, "maxq": 4300e3, "premeco": 2500e3}
@@ -47,7 +47,7 @@ T = 8240 * 1e3 * g0                 # Super Heavy thrust, 8,240 tf -> N
 print(f"Thrust T = {T/1e6:.2f} MN")
 
 # --------------------------------------------------------------------------
-# 3.2 | A.2.2  Axial compression
+# 3.2 | S2.2  Axial compression
 # --------------------------------------------------------------------------
 rho_10 = 0.41271     # USSA, geopotential altitude H = 10 km (kg/m^3)
 T_10 = 223.15        # USSA, geopotential altitude H = 10 km (K)
@@ -55,7 +55,7 @@ V_mq = 416.0         # max-q velocity (m/s)
 q_mq = 0.5 * rho_10 * V_mq**2
 CD = 0.125
 D = q_mq * S * CD
-print(f"\n[3.2 | A.2.2] q_maxq = {q_mq/1e3:.2f} kPa, D = {D/1e6:.3f} MN, D/T = {100*D/T:.2f} %")
+print(f"\n[3.2 | S2.2] q_maxq = {q_mq/1e3:.2f} kPa, D = {D/1e6:.3f} MN, D/T = {100*D/T:.2f} %")
 
 def axial(case, drag=0.0, D_up=0.0):
     W = m_tot[case] * g
@@ -86,7 +86,7 @@ Re_crit = 51 * (Rs / L_veh) ** -1.039
 print(f"  mu_10 = {mu_10:.4e} Pa s, Re = {Re:.3e}, Re_crit = {Re_crit:.3e}, Re/Re_crit = {Re/Re_crit:.1f}")
 
 # --------------------------------------------------------------------------
-# 3.2 | A.2.3  Shear and bending
+# 3.2 | S2.3  Shear and bending
 # --------------------------------------------------------------------------
 V_wind = 50.0
 alpha = V_wind / V_mq
@@ -120,7 +120,7 @@ V_qs = F_aero - F_in
 M_qs = F_aero * h_cp - F_in * h_cg
 DAF = 2.0
 V_mq_d, M_mq_d = DAF * V_qs, DAF * M_qs
-print(f"\n[3.2 | A.2.3] alpha = {alpha:.4f} rad ({np.degrees(alpha):.2f} deg), C_Na(Allen-Perkins) = {CNa_AP:.3f} /rad")
+print(f"\n[3.2 | S2.3] alpha = {alpha:.4f} rad ({np.degrees(alpha):.2f} deg), C_Na(Allen-Perkins) = {CNa_AP:.3f} /rad")
 print(f"  potential share = {w_pot:.3f}, h_pot = {h_pot:.2f} m, h_cp = {h_cp:.2f} m "
       f"(L_n 10 m: {h_cp_of(10.0)[1]:.2f} m, L_n 14 m: {h_cp_of(14.0)[1]:.2f} m)")
 print(f"  F_boost = {F_boost/1e6:.3f} MN, total lateral force = {(k_trim*F_aero+F_boost)/1e6:.3f} MN")
@@ -144,12 +144,12 @@ print(f"  max-q:    q_max = {qmq/1e6:.4f} MN/m, n_M = {nMmq/1e6:.4f} MN/m")
 print(f"  pre-MECO: q_max = {qpm/1e6:.4f} MN/m, n_M = {nMpm/1e6:.4f} MN/m")
 
 # --------------------------------------------------------------------------
-# 3.3 | A.2.4  Pre-staging thermal state
+# 3.3 | S2.4  Pre-staging thermal state
 # --------------------------------------------------------------------------
 M_mq = V_mq / np.sqrt(1.4 * 8314.32 / 28.9644 * T_10)      # USSA Eq. (50)
 r = 0.89
 Tr_air = T_10 * (1 + r * 0.2 * M_mq**2)
-print(f"\n[3.3 | A.2.4] M_maxq = {M_mq:.3f}, T_r(air, max-q) = {Tr_air:.1f} K")
+print(f"\n[3.3 | S2.4] M_maxq = {M_mq:.3f}, T_r(air, max-q) = {Tr_air:.1f} K")
 
 # Ascent heating from max-q to separation (flight 13 webcast telemetry, booster)
 from ambiance import Atmosphere                    # standard atmosphere (checked below)
@@ -163,7 +163,7 @@ z_tl = np.array([10.0, 14.3, 20.7, 29.1, 39.6, 53.0, 55.0]) * 1e3        # m
 v_tl = np.array([1500, 1960, 2783, 3800, 4943, 5900, 5900]) / 3.6        # m/s
 gam_a, R_a = 1.4, 8314.32 / 28.9644                # USSA Eq. (50): gamma = 1.40
 cp_a = gam_a * R_a / (gam_a - 1)
-x_tube = np.pi * 0.100                             # running length, as in Appendix A.2.5
+x_tube = np.pi * 0.100                             # running length, as in Section S2.5
 rho_ti, c_ti, k_ti = 4420.0, 580.0, 6.6            # Ti-6Al-4V at 20 C (TIMET datasheet)
 
 def ascent_h(tt, Tw):
@@ -219,7 +219,7 @@ print(f"    ring 100 mm: surface {T_ring[0]:.1f} K, at 10 mm depth {T_ring[10]:.
       f"mean {T_ring.mean():.1f} K")
 
 # --------------------------------------------------------------------------
-# 3.3 | A.2.5  Plume impingement chain
+# 3.3 | S2.5  Plume impingement chain
 # --------------------------------------------------------------------------
 cea = CEA_Obj(oxName="LOX", fuelName="CH4", pressure_units="bar",
               temperature_units="K", cstar_units="m/s",
@@ -227,7 +227,7 @@ cea = CEA_Obj(oxName="LOX", fuelName="CH4", pressure_units="bar",
               enthalpy_units="J/kg", density_units="kg/m^3",
               viscosity_units="millipoise")
 Pc, MR = 350.0, 3.6
-print("\n[3.3 | A.2.5] CEA (RocketCEA) exit states")
+print("\n[3.3 | S2.5] CEA (RocketCEA) exit states")
 ex = {}
 for name, eps in (("Raptor", 34.34), ("RVac", 80.0), ("eps945", 945.0)):
     Tc, Tt, Te = cea.get_Temperatures(Pc=Pc, MR=MR, eps=eps)
@@ -269,7 +269,7 @@ _, mu_s_mP, _, Pr_s = cea.get_Chamber_Transport(Pc=po2, MR=MR, frozen=0)
 mu_s = mu_s_mP * 1e-4                                   # millipoise -> Pa s
 rho_s = cea.get_Chamber_Density(Pc=po2, MR=MR)
 H0 = cea.get_Chamber_H(Pc=po2, MR=MR)                # J/kg
-# wall state: CEA tp equilibrium at (300 K, p_o2) -- CEARUN run "TPprops" (Appendix A.2.7)
+# wall state: CEA tp equilibrium at (300 K, p_o2) -- CEARUN run "TPprops" (Section S2.7)
 rho_w, mu_w, h_w = 1.1675, 0.15048e-4, -12028.5e3
 Tw, Rn = 300.0, 0.100
 dudx = (1 / Rn) * np.sqrt(2 * (po2 - p1) * 1e5 / rho_s)
@@ -281,7 +281,7 @@ print(f"  du/dx = {dudx:.0f} 1/s, q_s = {q_s/1e6:.3f} MW/m2, h_s = {h_s:.0f} W/m
 
 # Tangential surfaces: Eckert reference temperature + turbulent flat plate
 Tstar = T1 + 0.5 * (Tw - T1) + 0.22 * (Tr - T1)
-# CEA tp equilibrium at (T*, p1) -- CEARUN run "TPprops" (Appendix A.2.7)
+# CEA tp equilibrium at (T*, p1) -- CEARUN run "TPprops" (Section S2.7)
 rho_st, mu_st, cp_st, Pr_st = 2.6337e-2, 0.52230e-4, 1958.4, 0.7437
 R_gas = 8314.46 / ex["eps945"]["MW"]
 u1 = M1 * np.sqrt(gam * R_gas * T1)
@@ -315,10 +315,10 @@ for nm, (Nr, Vr, Mr) in (("max-q", (ax["maxq"][1], V_mq_d, M_mq_d)), ("pre-MECO"
         print(f"  {nm:8s} {lab} = {val/1e6:.3f} / {FS_y*val/1e6:.3f} / {FS_u*val/1e6:.3f} {u}")
 
 # --------------------------------------------------------------------------
-# A.2.6  Validation and sensitivity
+# S2.6  Validation and sensitivity
 # --------------------------------------------------------------------------
-print("\n[A.2.6] validation")
-# energy check at the RVac exit with the CEARUN enthalpies (Appendix A.2.7, Table A.2.4)
+print("\n[S2.6] validation")
+# energy check at the RVac exit with the CEARUN enthalpies (Section S2.7, Table S6)
 H_c_run, H_e_run, Ve_run = -1526.63e3, -8018.22e3, 3603.2
 print(f"  V_e from enthalpy = {np.sqrt(2*(H_c_run-H_e_run)):.1f} m/s vs CEA exit velocity {Ve_run} m/s (CEARUN, eps = 80)")
 e_p1 = cea.get_eps_at_PcOvPe(Pc=Pc, MR=MR, PcOvPe=Pc / p1)
@@ -374,7 +374,7 @@ for fs in (0.05, 0.20):
 print(f"  2-D stagnation line (k=0): h_blend = "
       f"{(f_s*h_s/np.sqrt(2)*(T0-Tw)+(1-f_s)*h_t*(Tr-Tw))/(T_ref_FE-Tw):.0f} W/m2K")
 
-# Telemetry check of the pre-MECO load factor (Appendix A.2.6): booster speed and
+# Telemetry check of the pre-MECO load factor (Section S2.6): booster speed and
 # altitude read every 2 s from the webcast of the thirteenth flight test, from
 # T+1:40 to MECO at T+2:20. The axial load factor follows from
 #   n_x = (dV/dt + g(h) sin(gamma)) / g0,  sin(gamma) = (dh/dt) / V,

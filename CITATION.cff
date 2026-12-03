@@ -4,8 +4,8 @@ title: "Load derivation script for a metallic lattice-truss hot-staging intersta
 authors:
   - family-names: Hartsink
     given-names: Christopher
-version: 1.1.1
-date-released: 2026-11-26
+version: 1.1.2
+date-released: 2026-12-03
 license: MIT
 repository-code: "https://github.com/Chrishrtsnk/InterstageLoads"
 preferred-citation:
@@ -16,5 +16,5 @@ preferred-citation:
       given-names: Christopher
     - family-names: Verma
       given-names: Shomik
-  journal: "International Journal of Structural Stability and Dynamics"
+  journal: "CEAS Space Journal"
   status: submitted
