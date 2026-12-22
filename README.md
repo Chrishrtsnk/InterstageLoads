@@ -2,7 +2,7 @@
 
 This repository contains the script that computes every number in Section 3 (Load Derivations) and Appendix B (Load derivations) of the paper
 
-> C. Hartsink and S. Verma, *Failure-Mode-Driven FEA-Based Design Optimization of Hot-Staging Metallic Lattice Truss Interstage Structures Under the Reusable-Booster Flight Cycle*, preprint (2026).
+> C. Hartsink and S. Verma, *Failure-Mode-Driven Finite Element-Based Design Optimization of Hot-Staging Metallic Lattice Truss Interstage Structures Under the Reusable-Booster Flight Cycle*, preprint (2026).
 
 The paper studies the failure-mode-driven design of a metallic lattice-truss hot-staging interstage, with Starship V3 as the reference vehicle. The script derives the mechanical loads at maximum dynamic pressure (max-q) and just before main engine cutoff (pre-MECO), the ascent heating before separation, and the convective heat load of the upper-stage engine plume during hot-staging, and it repeats the validation and sensitivity checks of Appendix B.6, including the check of the pre-MECO load factor against flight telemetry.
 
@@ -23,7 +23,7 @@ The paper studies the failure-mode-driven design of a metallic lattice-truss hot
 | `[3.2 \| B.3]` | Shear force and bending moment: Section 3.2; Appendix B.3 |
 | `[3.3 \| B.4]` | Pre-staging thermal state and ascent heating: Section 3.3; Appendix B.4 |
 | `[3.3 \| B.5]` | Plume impingement chain and equivalent heat transfer coefficient: Section 3.3; Appendix B.5 |
-| `[3.4]` | Limit, yield and ultimate loads: Section 3.4, Table 5 |
+| `[3.4]` | Limit, yield and ultimate loads: Section 3.4, Table 3 |
 | `[B.6]` | Validation, sensitivity (Table B.3) and telemetry check: Appendix B.6 |
 
 ## Running the script

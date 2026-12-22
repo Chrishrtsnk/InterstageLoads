@@ -39,7 +39,7 @@ R_m = 4.45            # radius of the ring wall midline, on which the members ar
 # with the derivation second, e.g. [3.2 | B.2].
 
 # --------------------------------------------------------------------------
-# Vehicle data (Section 2, Table 1)
+# Vehicle data (Section 2.1)
 # --------------------------------------------------------------------------
 m_up = 1800e3                       # upper stage wet + payload (kg)
 m_tot = {"liftoff": 5700e3, "maxq": 4300e3, "premeco": 2500e3}
